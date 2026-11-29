@@ -141,6 +141,9 @@ comparison drops parenthetical qualifiers, so "Путешественники (�
 - `scripts/fantlab_common.py` — shared fetching, parsing, cache, and
   config helpers
 
+## See also
+- [FantLab Backup](https://github.com/spmuse/fantlab-backup) — the companion skill: it backs up a FantLab user's ratings and reviews into the `ratings.json` snapshot this ranking reads. Run the backup first, then rank. The two skills are a pair: backup gives you your data, this one tells you what to read next.
+
 ## License
 
 MIT. See `LICENSE`.
