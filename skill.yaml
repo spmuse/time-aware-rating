@@ -1,0 +1,5 @@
+name: "time-aware-rating"
+title: "Time-Aware Rating"
+description: "Rank a FantLab user's series by last-book rating times a recency coefficient, with configurable coefficients and filters, from a ratings snapshot; also find books similar to a given book from its similar-works list and classifier tags."
+category: "productivity"
+include_in_prompt: false

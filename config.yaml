@@ -1,0 +1,28 @@
+# Time-aware rating — default configuration.
+# The last book's rating is multiplied by the coefficient for how long ago
+# it was rated. Change the numbers, re-run the script, and the ranking
+# updates — no code changes needed.
+#
+# Buckets (age of the series' last rated book, in days):
+coef_1mo: 10    # under 1 month ago (up to 30 days)
+coef_6mo: 3     # 1-6 months ago (31-182 days)
+coef_1yr: 1     # 6-12 months ago (183-365 days)
+coef_2yr: 0.8   # 1-2 years ago (366-730 days)
+coef_3yr: 0.6   # 2-3 years ago (731-1095 days)
+coef_5yr: 0.5   # 3-5 years ago (over 1095 days)
+
+# Only series whose last rated book scored at least this are kept.
+min_score: 6
+# How far back the rating window reaches, in years, from the reference date.
+period_years: 5
+
+# [similar] — weights for find_similar.py ("find books similar to book X").
+# A candidate's score is the sum below; higher ranks first. Change the
+# numbers (or override them with --weight-* flags) and re-run.
+[similar]
+weight_plot: 3          # per shared plot device (Сюжетные ходы)
+weight_time: 2          # per shared time period (Время действия)
+weight_setting: 1       # per shared setting tag (Место действия)
+weight_genre: 1         # per shared genre/subgenre tag
+weight_characteristics: 1  # per shared general-characteristic tag
+similar_base: 2         # base points for being on the seed's similar list
