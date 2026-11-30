@@ -132,8 +132,8 @@ comparison drops parenthetical qualifiers, so "Путешественники (�
 ## Files
 
 - `SKILL.md` — the skill instructions (ranking, similar books, weekly
-  use, coefficient and filter reference, layout-change recovery)
-- `skill.yaml` — skill metadata
+  use, coefficient and filter reference, layout-change recovery), with
+  YAML frontmatter carrying the skill metadata
 - `config.yaml` — default coefficients, `min_score`, `period_years`, and
   the `[similar]` scoring weights
 - `scripts/time_aware_rating.py` — the ranking mode
