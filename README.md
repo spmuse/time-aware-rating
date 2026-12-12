@@ -45,6 +45,14 @@ classifier tags (plot devices, time period, setting, genres).
   default). No user is hard-coded in the scripts: the snapshot's own
   profile supplies the username for the report header.
 
+## Install as an agent skill
+
+```sh
+npx skills add spmuse/time-aware-rating
+```
+
+Works with Claude Code, Codex, Cursor and other agents supported by skills.sh. The scripts also run standalone with Python 3.12, standard library only.
+
 ## Usage
 
 Rank series from the latest snapshot:

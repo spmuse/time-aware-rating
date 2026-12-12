@@ -17,17 +17,17 @@ tags:
 
 ## Compute the ranked list
 
-- Run the helper script at `~/workspace/custom-skills/time-aware-rating/scripts/time_aware_rating.py` with `python3` and no extra dependencies.
+- Run the helper script at `scripts/time_aware_rating.py` in this skill folder with `python3` and no extra dependencies.
 
-- Pass `--ratings` with a ratings.json snapshot when you want one other than the latest under `~/workspace/fantlab-backup/snapshots/`. No user is hard-coded: the snapshot's own profile.json supplies the username for the report header.
+- Pass `--ratings <path>` with a ratings.json snapshot, e.g. the latest one under the backup skill's snapshot folder (`<snapshot-root>/<YYYY-MM-DD>/ratings.json`). No user is hard-coded: the snapshot's own profile.json supplies the username for the report header.
 
 - Pass `--ref-date YYYY-MM-DD` when you want the ranking as of a past date (the default is today). Ages and the 5-year window are measured from it.
 
-- Pass `--out` with the report path when you want a location other than the default `~/workspace/goals/completed-books-weekly-check/hidden_files/time-aware-rating-candidates.md`.
+- Pass `--out <report-path>` with the report path, e.g. `--out ./time-aware-rating-candidates.md` relative to the working directory, so the report lands in a portable location you choose.
 
 - Read the script stdout summary before you report success, and treat a nonzero exit as a failed run.
 
-- Group works into series from the FantLab cycle links in the cycle cache at `~/workspace/goals/completed-books-weekly-check/hidden_files/triton-cycle-cache.json`. A rated work with no cycle link that is itself a cycle root (its work id is the cycle id) joins its series when its authors match the books' authors; roots are listed after the cycle-linked books, so on a same-day, same-score tie the cycle-linked book counts as last-rated. A root whose authors match no group (for example a multi-author cycle rated under "Межавторский цикл") falls to title-stem grouping. Works with no cycle at all are grouped by title stem, and a stem group with a single member is a standalone book, not a series.
+- Group works into series from the FantLab cycle links in the cycle cache file (pass `--cache <path>`, e.g. `--cache ./triton-cycle-cache.json`). A rated work with no cycle link that is itself a cycle root (its work id is the cycle id) joins its series when its authors match the books' authors; roots are listed after the cycle-linked books, so on a same-day, same-score tie the cycle-linked book counts as last-rated. A root whose authors match no group (for example a multi-author cycle rated under "Межавторский цикл") falls to title-stem grouping. Works with no cycle at all are grouped by title stem, and a stem group with a single member is a standalone book, not a series.
 
 - Take each series' most recently rated book (same-day ties go to the higher-scored book, then to the book first in group order), keep the series when that book scored at least `--min-score` (default 6), and rank by rating × recency coefficient, ties broken by more recent last rating, then higher score, then series name.
 
@@ -37,9 +37,9 @@ tags:
 
 ## Find books similar to a book
 
-- Run the helper script at `~/workspace/custom-skills/time-aware-rating/scripts/find_similar.py` with `python3` and no extra dependencies, e.g. `python3 find_similar.py --work 1989575`.
+- Run the helper script at `scripts/find_similar.py` in this skill folder with `python3` and no extra dependencies, e.g. `python3 find_similar.py --work 1989575`.
 
-- Pass `--work` with a FantLab work id or a full work URL (required). Pass `--top N` for how many candidates to keep (default 10), `--out` for the report path (default `~/workspace/goals/completed-books-weekly-check/hidden_files/similar-work<ID>.md`), and `--snapshot` with a ratings.json when you want one other than the latest.
+- Pass `--work` with a FantLab work id or a full work URL (required). Pass `--top N` for how many candidates to keep (default 10), `--out <report-path>` for the report path (e.g. `./similar-work<ID>.md`), and `--snapshot <path>` with a ratings.json snapshot.
 
 - Candidates come from the seed work's own "Похожие произведения" (similar works) list, fetched as JSON from `/workNNNNNN/analogs` (20 max, page order). A seed with a short list — or none — gives a short result, however good the tag overlap might be elsewhere.
 
@@ -117,7 +117,7 @@ tags:
 
 - [FantLab work page](https://fantlab.ru/workNNNNNN) for a work's cycle link, author, title, type and average rating, and [its similar list](https://fantlab.ru/workNNNNNN/analogs) as JSON. Carry the need for a browser user-agent into any browser task: a plain fetch returns 404 for these pages. The classifier fragment (`/workclassifNNNNNN`) is served only to a logged-in session.
 
-- [FantLab ratings list](https://fantlab.ru/user<USER_ID>/marks) for the snapshot the script reads. The backup skill at `~/workspace/custom-skills/fantlab-backup/` collects it.
+- [FantLab ratings list](https://fantlab.ru/user<USER_ID>/marks) for the snapshot the script reads. The companion [fantlab-backup](https://github.com/spmuse/fantlab-backup) skill collects it.
 
 ## Alternatives for better results
 
