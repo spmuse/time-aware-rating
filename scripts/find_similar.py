@@ -65,10 +65,7 @@ from fantlab_common import (  # noqa: E402
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_CONFIG = SCRIPT_DIR.parent / "config.yaml"
-DEFAULT_HIDDEN = (
-    Path.home() / "workspace" / "goals" / "completed-books-weekly-check"
-    / "hidden_files"
-)
+DEFAULT_OUT_DIR = Path.cwd()
 SIMILAR_ANALOGS_CAP = 20
 
 # Section key -> weight config key, for the tag-overlap part of the score.
@@ -318,7 +315,7 @@ def main(argv=None):
                             (r["title"] or "").strip("«»").lower()))
     rows = rows[:args.top]
 
-    out_path = args.out or str(DEFAULT_HIDDEN / f"similar-work{seed_id}.md")
+    out_path = args.out or str(DEFAULT_OUT_DIR / f"similar-work{seed_id}.md")
     report = render(seed, seed_tags, tags_tried_with_cookie, rows, cfg,
                     ref_date, args, dropped_min_shared, seed_id,
                     bool(ratings))

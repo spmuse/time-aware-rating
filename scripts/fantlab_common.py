@@ -49,10 +49,7 @@ from pathlib import Path
 
 HOME = Path.home()
 DEFAULT_SNAPSHOTS = HOME / "workspace" / "fantlab-backup" / "snapshots"
-DEFAULT_CACHE = (
-    HOME / "workspace" / "goals" / "completed-books-weekly-check"
-    / "hidden_files" / "triton-cycle-cache.json"
-)
+DEFAULT_CACHE = Path.cwd() / "triton-cycle-cache.json"
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
