@@ -102,8 +102,7 @@ site blocks or errors.
 FantLab's genre-thematic classifier (`div#workclassif`: genres, general
 characteristics, setting, time period, plot devices such as
 "Путешественники (попаданцы)", linearity, reader age) is served only to a
-logged-in session, and very few works are classified at all (about 10 of
-2,335 rated works on a test account). Without a login cookie the tag part
+logged-in session, and very few works are classified at all. Without a login cookie the tag part
 of the score is skipped and the similar list, the FantLab average rating,
 and your own ratings carry the ranking; the report says so. With a cookie,
 tags are fetched for the seed and the candidates and the weighted overlap
@@ -139,7 +138,7 @@ comparison drops parenthetical qualifiers, so "Путешественники (�
 
 ## Files
 
-- `SKILL.md` — the skill instructions (ranking, similar books, weekly
+- `SKILL.md` — the skill instructions (ranking, similar books, scheduled-report
   use, coefficient and filter reference, layout-change recovery), with
   YAML frontmatter carrying the skill metadata
 - `config.yaml` — default coefficients, `min_score`, `period_years`, and

@@ -44,16 +44,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fantlab_common import (  # noqa: E402
-    DEFAULT_CACHE, DEFAULT_SNAPSHOTS, HOME, cookie_value, fail,
+    DEFAULT_CACHE, DEFAULT_SNAPSHOTS, cookie_value, fail,
     latest_snapshot_dir, load_cache, load_json, parse_config, parse_date,
     refresh_cache_entries, years_ago)
 
 from pathlib import Path
 
-DEFAULT_OUT = (
-    HOME / "workspace" / "goals" / "completed-books-weekly-check"
-    / "hidden_files" / "time-aware-rating-candidates.md"
-)
+DEFAULT_OUT = Path.cwd() / "time-aware-rating-candidates.md"
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_CONFIG = SCRIPT_DIR.parent / "config.yaml"
 
