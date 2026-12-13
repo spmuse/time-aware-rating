@@ -545,7 +545,7 @@ def render(rows, standalone, cfg, ref_date, since, until, considered_count,
                  "match the books' authors; a first book that matches no series is "
                  "listed as standalone.")
     lines.append("- Genre filters (--genre / --exclude-genre) only match works that carry "
-                 "FantLab's genre classifier block, and only about 10 of 2,335 rated works "
+                 "FantLab's genre classifier block, and only a small share of rated works "
                  "are classified at all — so a genre filter usually matches very little. "
                  "Use --refresh-genres with a FantLab login cookie (--cookie or "
                  "FANTLAB_COOKIE) to fetch the tags that do exist; without a login "
@@ -553,7 +553,7 @@ def render(rows, standalone, cfg, ref_date, since, until, considered_count,
     lines.append("- Time period is filtered on the rating date (--since / --until) and on "
                  "the work's publication year (--year-from / --year-to). The classifier's "
                  "own time-period field (Время действия) exists only on classified works.")
-    lines.append("- Cycle data cached in triton-cycle-cache.json in the goal folder, "
+    lines.append("- Cycle data cached in triton-cycle-cache.json in the working directory, "
                  "so a re-run does not refetch.")
     lines.append("")
     return "\n".join(lines)
